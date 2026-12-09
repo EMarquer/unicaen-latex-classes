@@ -1,0 +1,212 @@
+% ============================================
+% FONT CONFIGURATION
+% ============================================
+% Priority: Ubuntu > Calibri > Arial > Helvetica (fallback)
+
+
+\RequirePackage{ifxetex,ifluatex}
+\ifxetex
+  \RequirePackage{fontspec}
+  Try fonts in order of preference
+%   \IfFontExistsTF{Ubuntu}{
+%     \setsansfont{Ubuntu}
+%     \typeout{Using Ubuntu font}
+%   }%
+\IfFontExistsTF{Calibri}{
+      \setsansfont{Calibri}
+    \typeout{Using Calibri font}
+}%
+    {
+    \IfFontExistsTF{/usr/share/fonts/truetype/calibri/calibri.ttf}{
+        \setmainfont[Path=/usr/share/fonts/truetype/calibri/,
+    BoldItalicFont=calibriz.ttf,
+    BoldFont      =calibrib.ttf,
+    ItalicFont    =calibrii.ttf]{calibri.ttf}
+    \typeout{Using Calibri (manual setup) font}
+    }{
+      \IfFontExistsTF{Arial}{
+        \setmainfont{Arial}
+    \typeout{Using Arial font}
+      }{
+        \setsansfont{Liberation Sans} % Free alternative similar to Arial
+    \typeout{Using Liberation Sans font}
+      }
+    }
+  }
+
+  %\setsansfont{Liberation Sans}
+\else\ifluatex
+  \RequirePackage{fontspec}
+%   \IfFontExistsTF{Ubuntu}{
+%     \setsansfont{Ubuntu}
+%     \typeout{Using Ubuntu font}
+%     }%
+\IfFontExistsTF{Calibri}{
+      \setsansfont{Calibri}
+    \typeout{Using Calibri font}
+}%
+    {
+    \IfFontExistsTF{/usr/share/fonts/truetype/calibri/calibri.ttf}{
+        \setmainfont[Path=/usr/share/fonts/truetype/calibri/,
+    BoldItalicFont=calibriz.ttf,
+    BoldFont      =calibrib.ttf,
+    ItalicFont    =calibrii.ttf]{calibri.ttf}
+    \typeout{Using Calibri (manual setup) font}
+    }{
+      \IfFontExistsTF{Arial}{
+        \setmainfont{Arial}
+            \typeout{Using Arial font}
+      }{
+        \setsansfont{Liberation Sans}
+    \typeout{Using Liberation Sans font}
+      }
+    }
+  }
+
+
+  %\setsansfont{Liberation Sans}
+\else
+  % For pdflatex, use helvet (Helvetica, similar to Arial) as fallback
+  \RequirePackage[scaled=0.92]{helvet}
+  \renewcommand\familydefault{\sfdefault}
+  \typeout{Using Helvetica font (pdflatex mode). For Ubuntu/Calibri/Arial, compile with xelatex or lualatex.}
+\fi\fi
+
+
+
+
+\RequirePackage{framed}
+% \RequirePackage{xcolor}
+% \definecolor{unicaenmaincolor}{HTML}{00b0a3}
+
+
+
+
+
+%\usetheme{Boadilla}
+\usetheme{Malmoe}
+
+% Remove navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+
+
+
+
+
+
+
+% ============================================
+% COLOR CONFIGURATION - #00b0a3
+% ============================================
+\definecolor{unicaenmaincolor}{HTML}{00b0a3}
+
+% Set the main structure color
+\setbeamercolor{structure}{fg=unicaenmaincolor}
+
+% Customize specific elements
+\setbeamercolor{title}{fg=unicaenmaincolor}
+\setbeamercolor{subtitle}{fg=gray}
+\setbeamercolor{frametitle}{fg=unicaenmaincolor}
+\setbeamercolor{section in head/foot}{fg=white,bg=unicaenmaincolor}
+\setbeamercolor{author in head/foot}{fg=black,bg=unicaenmaincolor!100!gray!20}
+\setbeamercolor{title in head/foot}{fg=black,bg=unicaenmaincolor!60!gray!20}
+\setbeamercolor{date in head/foot}{fg=black,bg=unicaenmaincolor!20!gray!20}
+\setbeamercolor{page number in head/foot}{fg=black,bg=gray!20}
+
+% Itemize colors (bullets)
+\setbeamercolor{item}{fg=unicaenmaincolor}
+\setbeamercolor{subitem}{fg=unicaenmaincolor}
+\setbeamercolor{subsubitem}{fg=unicaenmaincolor}
+
+% Block colors
+% \setbeamercolor{block title}{fg=white,bg=unicaenmaincolor}
+% \setbeamercolor{block body}{fg=black,bg=unicaenmaincolor!10}
+\setbeamercolor{block title}{fg=unicaenmaincolor}%,bg=unicaenmaincolor!60!gray!20}
+\setbeamercolor{block body}{fg=black}%,bg=unicaenmaincolor!60!gray!20}
+\setbeamercolor{block title example}{bg=unicaenmaincolor!20!gray!10}
+\setbeamercolor{block body example}{bg=unicaenmaincolor!20!gray!10}
+
+% ============================================
+% CUSTOM TITLE PAGE (NO AUTHOR, DATE, INSTITUTE)
+% ============================================
+\setbeamertemplate{title page}{
+\maketitleframeheader
+  \vbox{}
+  \vfill
+  \begingroup
+    \centering
+        \vskip1em%
+    \begin{beamercolorbox}[sep=8pt,center]{title}
+      \usebeamerfont{title}\inserttitle\par%
+      \ifx\insertsubtitle\@empty%
+      \else%
+        \vskip0.25em%
+        {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
+      \fi%     
+    \end{beamercolorbox}%
+    \vskip1em\par
+  \endgroup
+  \vfill
+}
+
+% ============================================
+% CUSTOM HEADLINE - ONLY ON FIRST SLIDE
+% ============================================
+% \newcommand{\makeheadlinecontent}{%
+%   % Replace this with your actual headline content
+%   \begin{beamercolorbox}[wd=\paperwidth,ht=2cm,dp=1cm]{section in head/foot}
+%     \centering
+%     \textbf{\Large Custom Headline Content}\\[0.5em]
+%     \textit{This appears only on the first slide}
+%   \end{beamercolorbox}
+% }
+
+\setbeamertemplate{headline}{%
+%   \ifnum\value{framenumber}=1
+%     \maketitleframeheader
+%   \fi
+}
+
+% ============================================
+% CUSTOM FOOTLINE - NOT ON FIRST SLIDE
+% ============================================
+
+% Define a command for reformatted year (you can customize this)
+
+\setbeamertemplate{footline}{%
+  \ifnum\value{framenumber}>1
+    \leavevmode%
+    \hbox{%
+      % Left section: Author
+      \begin{beamercolorbox}[wd=.4\paperwidth,ht=2.5ex,dp=1ex,left,leftskip=2.4cm]{author in head/foot}%
+        \usebeamerfont{author in head/foot}\hspace{4cm}\insertshortauthor
+      \end{beamercolorbox}%
+      % Middle section: Title
+      \begin{beamercolorbox}[wd=.375\paperwidth,ht=2.5ex,dp=1ex,center]{title in head/foot}%
+        \usebeamerfont{title in head/foot}\insertshorttitle
+      \end{beamercolorbox}%
+      % Middle-right section: Reformatted year
+      \begin{beamercolorbox}[wd=.15\paperwidth,ht=2.5ex,dp=1ex,center]{date in head/foot}%
+        \usebeamerfont{date in head/foot}\unicaenschoolyear{\@date}
+      \end{beamercolorbox}%
+      \begin{beamercolorbox}[wd=.075\paperwidth,ht=2.5ex,dp=1ex,right,rightskip=0.2cm]{page number in head/foot}%
+        \usebeamerfont{page number in head/foot}\insertframenumber{} / \inserttotalframenumber
+      \end{beamercolorbox}%
+    }%
+    \vskip0pt%
+    % Logo overlay in front - placed after the footline boxes
+    % \vskip-2.5ex%
+    % \hspace{0.3cm}%
+    % Replace with your logo command, e.g., 
+    \raisebox{.2cm}[0pt][0pt]{\hspace{.2cm}\includegraphics[width=2cm]{2020_UNICAEN_LOGO_isotype-signature_horizontal_noir.pdf}}
+  \fi
+}
+
+
+
+
+
+\setbeamertemplate{caption}[numbered]
+
+\setbeamerfont{footnote}{size=\small}
