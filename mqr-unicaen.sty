@@ -134,7 +134,7 @@
 }
 \newcommand{\revAuthor}[2]{%
   \stepcounter{revAuthorsCount}%
-  - #1 (#2)\\%
+  #1 (#2)\\%
 }
 
 %% Storage for inspiration authors  
@@ -242,16 +242,16 @@
 \newcommand{\makeauthorblock}{%
     \ifnum\value{revAuthorsCount}=0
       \textbf{Version actuelle :}\\
-    - \@author{} (\unicaenschoolyear{\@date})\\
+    \@author{} (\unicaenschoolyear{\@date})\\
     \else
       \ifnum\value{revAuthorsCount}=0
         \textbf{Version actuelle :}\\
-      - \@author{} (\unicaenschoolyear{\@date})\\
+      \@author{} (\unicaenschoolyear{\@date})\\
         \textbf{Version précédente :}\\
       \@revauthors
       \else
         \textbf{Version actuelle :}\\
-      - \@author{} (\unicaenschoolyear{\@date})\\
+      \@author{} (\unicaenschoolyear{\@date})\\
         \textbf{Versions précédentes :}\\
       \@revauthors
       \fi%
