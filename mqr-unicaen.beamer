@@ -1,0 +1,40 @@
+\documentclass{mqr-unicaen-beamer}
+% Minimal Pandoc -> beamer template for the mqr-unicaen-beamer class.
+% Usage:
+%   pandoc -t beamer --template=mqr-unicaen.beamer slides.md -o slides.pdf
+% Optional YAML metadata:
+%   title, subtitle, author, date
+%   iag-level: no-ai | low-ai | high-ai | collab-ai   (default badge level)
+%   iag-resolution: hq | lq
+%   iag-style: extended | compact
+%   iag-mention: true | false                          (title slide mention)
+%   fa-marks: colorful | muted | monoscale                          (set of commands for marks frequently used in presentations, the value is for the set of colors to use)
+
+$if(iag-level)$\IAGsetup{level=$iag-level$}$endif$
+$if(iag-resolution)$\IAGsetup{resolution=$iag-resolution$}$endif$
+$if(iag-style)$\IAGsetup{style=$iag-style$}$endif$
+$if(iag-mention)$\IAGsetup{mention=$iag-mention$}$endif$
+$if(fa-marks)$\usepackage{mqr-unicaen-fa-marks}\setFamarksScheme{$fa-marks$}$endif$
+
+$if(title)$\title{$title$}$endif$
+$if(subtitle)$\subtitle{$subtitle$}$endif$
+$if(author)$\author{$for(author)$$author$$sep$\\$endfor$}$endif$
+$if(date)$\date{$date$}$endif$
+
+$for(header-includes)$
+$header-includes$
+$endfor$
+
+% Helpers used by Pandoc's output
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+$if(highlighting-macros)$
+$highlighting-macros$
+$endif$
+
+\begin{document}
+$if(title)$\maketitle$endif$
+
+$body$
+
+\end{document}
