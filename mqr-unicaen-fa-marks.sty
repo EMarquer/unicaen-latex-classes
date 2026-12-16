@@ -1,0 +1,104 @@
+%% mqr-unicaen.cls
+%% Document class for Université de Caen Normandie documents
+%% Based on the article class with custom headers and styling
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mqr-unicaen-fa-marks}[2026/12/16 MQR Unicaen Document Class FontAwesome symbols addon with colors]
+
+%% ============================================================================
+%% Class options
+%% ============================================================================
+\RequirePackage{fontawesome5}
+\RequirePackage{xcolor}
+
+\newcommand{\fafixedwidth}[1]{\makebox[1.25em][c]{#1}}
+
+\newcommand{\okcolor}[1]{{\usebeamercolor[bg]{block title example}#1}}
+%\newcommand{\okocolor}[1]{{\textcolor{blue!75!black}{#1}}}
+\newcommand{\okocolor}[1]{{\usebeamercolor[fg]{description item}#1}}
+\newcommand{\kocolor}[1]{{\usebeamercolor[bg]{block title alerted}#1}}
+\newcommand{\warncolor}[1]{{\color{orange!50!black}#1}}
+\newcommand{\emphcolor}[1]{{\color{orange!50!black}#1}}
+
+\newcommand{\ok}{{\okcolor{\faCheck}}}
+\newcommand{\oko}{{\okocolor{\faQuestion}}}
+\newcommand{\ko}{{\kocolor{\faTimes}}}
+\newcommand{\pro}{{\okcolor{\faPlus}}}
+\newcommand{\con}{{\kocolor{\faMinus}}}
+\newcommand{\warnico}{{\warncolor{\faExclamationTriangle}}}
+
+\newcommand{\okitem}{\item[\fafixedwidth{\ok}]}
+\newcommand{\okoitem}{\item[\fafixedwidth{\oko}]}
+\newcommand{\koitem}{\item[\fafixedwidth{\ko}]}
+\newcommand{\proitem}{\item[\fafixedwidth{\pro}]}
+\newcommand{\conitem}{\item[\fafixedwidth{\con}]}
+\newcommand{\warnitem}{\item[\fafixedwidth{\warnico}]}
+
+
+\newcommand{\setFamarksColorsPrimary}{%
+\renewcommand{\okcolor}[1]{{\color{green}##1}}%
+\renewcommand{\okocolor}[1]{{\color{blue}##1}}%
+\renewcommand{\kocolor}[1]{{\color{red}##1}}%
+\renewcommand{\warncolor}[1]{{\color{orange}##1}}%
+\renewcommand{\emphcolor}[1]{{\color{orange}##1}}%
+}
+\newcommand{\setFamarksColorsPrimaryHalfBlack}{%
+\renewcommand{\okcolor}[1]{{\color{green!50!black}##1}}%
+\renewcommand{\okocolor}[1]{{\color{blue!50!black}##1}}%
+\renewcommand{\kocolor}[1]{{\color{red!50!black}##1}}%
+\renewcommand{\warncolor}[1]{{\color{orange!50!black}##1}}%
+\renewcommand{\emphcolor}[1]{{\color{orange!50!black}##1}}%
+}
+\newcommand{\setFamarksColorsPrimaryHalfOther}[1]{%
+\renewcommand{\okcolor}[1]{{\color{green!50!#1}##1}}%
+\renewcommand{\okocolor}[1]{{\color{blue!50!#1}##1}}%
+\renewcommand{\kocolor}[1]{{\color{red!50!#1}##1}}%
+\renewcommand{\warncolor}[1]{{\color{orange!50!#1}##1}}%
+\renewcommand{\emphcolor}[1]{{\color{orange!50!#1}##1}}%
+}
+\IfClassLoadedTF{beamer}{%
+\newcommand{\famarks@scheme@beamercolors}{%
+\renewcommand{\okcolor}[1]{{\usebeamercolor[fg]{block title example}##1}}%
+\renewcommand{\kocolor}[1]{{\usebeamercolor[fg]{block title alerted}##1}}%
+\renewcommand{\okocolor}[1]{{\usebeamercolor[fg]{block title}##1}}%
+\renewcommand{\warncolor}[1]{{\usebeamercolor[fg]{block title}##1}}%
+\renewcommand{\emphcolor}[1]{{\usebeamercolor[fg]{block title}##1}}%
+% \renewcommand{\okocolor}[1]{{\usebeamercolor[fg]{description item}##1}}%
+% \renewcommand{\warncolor}[1]{{\usebeamercolor[fg]{description item}##1}}%
+% \renewcommand{\emphcolor}[1]{{\usebeamercolor[fg]{description item}##1}}%
+}}{}
+\IfPackageLoadedTF{mqr-unicaen-charte-beamer}{%
+\newcommand{\famarks@scheme@colorful}{%
+\renewcommand{\okcolor}[1]{{\color{unicaengreen}##1}}%
+\renewcommand{\okocolor}[1]{{\color{unicaenblue}##1}}%
+\renewcommand{\kocolor}[1]{{\color{unicaenred}##1}}%
+\renewcommand{\warncolor}[1]{{\color{unicaenorange}##1}}%
+\renewcommand{\emphcolor}[1]{{\color{unicaensecondarycolor}##1}}%
+}%
+\newcommand{\famarks@scheme@muted}{%
+\renewcommand{\okcolor}[1]{{\color{unicaengreen!75!gray}##1}}%
+\renewcommand{\okocolor}[1]{{\color{unicaenblue!75!gray}##1}}%
+\renewcommand{\kocolor}[1]{{\color{unicaenred!75!gray}##1}}%
+\renewcommand{\warncolor}[1]{{\color{unicaenorange!75!gray}##1}}%
+\renewcommand{\emphcolor}[1]{{\color{unicaensecondarycolor!75!gray}##1}}%
+}%
+\newcommand{\famarks@scheme@monoscale}{%
+\renewcommand{\okcolor}[1]{{\color{unicaenmaincolor}##1}}%
+\renewcommand{\okocolor}[1]{{\color{unicaenmaincolor}##1}}%
+\renewcommand{\kocolor}[1]{{\color{unicaenmaincolor}##1}}%
+\renewcommand{\warncolor}[1]{{\color{unicaenmaincolor}##1}}%
+\renewcommand{\emphcolor}[1]{{\color{unicaenmaincolor}##1}}%
+}%
+}{}
+
+
+\newcommand{\setFamarksScheme}[1]{%
+\@ifundefined{famarks@scheme@#1}%
+{\PackageWarning{mqr-unicaen-fa-marks}{Unknown colour scheme '#1' (use colorful, muted, monoscale or beamercolors)}}%
+{\csname famarks@scheme@#1\endcsname}}
+
+% Default is colorful
+\IfClassLoadedTF{mqr-unicaen-beamer}{\setFamarksScheme{colorful}}{}
+
+
+\endinput

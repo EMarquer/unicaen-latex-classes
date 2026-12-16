@@ -2,6 +2,8 @@
 \documentclass{mqr-unicaen-beamer}
 %\usepackage[showframe, margin=1in, includehead, includefoot]{geometry}
 
+\usepackage{mqr-unicaen-fa-marks}
+
 %% Document metadata
 \coursecode{Y2INF9B}
 \coursetitle{Traitement de Texte}
@@ -35,6 +37,8 @@
   level=no-ai,            % no-ai | low-ai | high-ai | collab-ai
   mentionstyle=compact    % compact (for compact logo on slide + text) | extended (for extended logo on slide + less text)
 }
+
+\setFamarksScheme{beamercolors} % colorful (default), muted or monoscale for colors tailored to the unicaen color, or beamercolors for classical beamercolors (block, alertblock, exampleblock)
 
 \begin{document}
 
@@ -90,9 +94,12 @@ Even more content...
 Final content...
 
 \begin{itemize}
-  \item qsdqsd
-  \item qsdqd
-  \item qsdq
+  \okitem an item set with the icon \fafixedwidth{\ok}, here monospaced
+  \koitem an item set with the icon \fafixedwidth{\ko}, here monospaced
+  \okoitem an item set with the icon \fafixedwidth{\oko}, here monospaced
+  \proitem an item set with the icon \fafixedwidth{\pro}, here monospaced
+  \conitem an item set with the icon \fafixedwidth{\con}, here monospaced
+  \warnitem an item set with the icon \fafixedwidth{\warnico}, here monospaced
 \begin{itemize}
   \item qsdqsd
   \item qsdqd
@@ -111,7 +118,7 @@ Final content...
 \end{itemize}
 \end{frame}
 
-\begin{frame}%[no-ai]
+\begin{frame}[high-ai]
 No ai content
 
 \begin{itemize}

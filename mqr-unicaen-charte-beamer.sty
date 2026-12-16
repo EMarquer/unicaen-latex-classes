@@ -100,6 +100,17 @@
 % COLOR CONFIGURATION - #00b0a3
 % ============================================
 \definecolor{unicaenmaincolor}{HTML}{00b0a3}
+% custom additions based on color theory:
+% - secondary: complementary
+% - (orange): complementary - 30°
+% - (red): complementary + 30°
+% - (blue): main - 30°
+% - (green): main + 30°
+\definecolor{unicaensecondarycolor}{HTML}{ff6f00}
+\definecolor{unicaenorange}{HTML}{faA700}
+\definecolor{unicaenred}{HTML}{fb000D}
+\definecolor{unicaenblue}{HTML}{134bbb}
+\definecolor{unicaengreen}{HTML}{15DA00}
 
 % Set the main structure color
 \setbeamercolor{structure}{fg=unicaenmaincolor}
@@ -174,6 +185,19 @@
 
 % Define a command for reformatted year (you can customize this)
 
+%% AI-use frame options: \begin{frame}[low-ai] shows that badge in the footer,
+%% just right of the Unicaen logo. A frame without an option shows nothing.
+\def\iag@frameai{}
+\define@key{beamerframe}{no-ai}[true]{\def\iag@frameai{no-ai}}
+\define@key{beamerframe}{low-ai}[true]{\def\iag@frameai{low-ai}}
+\define@key{beamerframe}{high-ai}[true]{\def\iag@frameai{high-ai}}
+\define@key{beamerframe}{collab-ai}[true]{\def\iag@frameai{collab-ai}}
+\AddToHook{env/frame/before}{\def\iag@frameai{}}
+
+\newcommand{\iag@footerbadge}{%
+  \ifx\iag@frameai\@empty\else\raisebox{.2cm}[0pt][0pt]{\aiBadge[maxheight=.9cm]{\iag@frameai}}\fi%
+}
+
 \setbeamertemplate{footline}{%
   \ifnum\value{framenumber}>1
     \leavevmode%
@@ -199,7 +223,7 @@
     % \vskip-2.5ex%
     % \hspace{0.3cm}%
     % Replace with your logo command, e.g., 
-    \raisebox{.2cm}[0pt][0pt]{\hspace{.2cm}\includegraphics[width=2cm]{2020_UNICAEN_LOGO_isotype-signature_horizontal_noir.pdf}}
+    \raisebox{.2cm}[0pt][0pt]{\hspace{.2cm}\includegraphics[width=2cm]{2020_UNICAEN_LOGO_isotype-signature_horizontal_noir.pdf}\hspace{.2cm}\iag@footerbadge}
   \else
     % First slide: AI-use mention pinned to the bottom left of the slide
     \leavevmode\hbox to \paperwidth{\raisebox{.5cm}[0pt][0pt]{\hspace*{.5cm}\iag@titlemention\hss}}%
