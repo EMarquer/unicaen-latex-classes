@@ -21,7 +21,9 @@
 \RequirePackage{hyperref}
 \PassOptionsToPackage{hyphens}{url}
 \RequirePackage{graphicx}
-\RequirePackage{enumitem}
+%% enumitem clashes with beamer's enumerate labels (TeX capacity exceeded,
+%% \labelenumi), so it is only loaded for article-based documents
+\IfClassLoadedTF{beamer}{}{\RequirePackage{enumitem}}
 %\RequirePackage{menukeys}
 
 \RequirePackage[os=win]{menukeys}%
@@ -55,6 +57,11 @@
 
 %% Set graphics path for logo
 \graphicspath{{unicaen-logos/}}
+
+%% ============================================================================
+%% IAG AI-use badges: see mqr-unicaen-badges.sty
+%% ============================================================================
+\RequirePackage{mqr-unicaen-badges}
 
 %% ============================================================================
 %% Simple date conversion to school year format

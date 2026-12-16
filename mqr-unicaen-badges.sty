@@ -1,0 +1,199 @@
+%% mqr-unicaen-badges.sty
+%% AI-use badges (IAG) for mqr-unicaen documents
+%% Badges: https://www.uqac.ca/ressourcespedago/iag
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mqr-unicaen-badges}[2025/01/07 MQR Unicaen IAG AI-use badges]
+
+\RequirePackage{graphicx}
+\RequirePackage{keyval}
+
+%% ============================================================================
+%% Class defaults, changeable in any .tex file with \IAGsetup{...}:
+%%   resolution = hq | lq             (lq uses the *_low.png files)
+%%   style      = extended | compact
+%%   level      = no-ai | low-ai | high-ai | collab-ai
+%%
+%% Badge command (an empty or "default" value uses the document default):
+%%   \aiBadge{high-ai}                              default resolution and style
+%%   \aiBadge[style=compact,resolution=lq]{low-ai} forced options
+%%   \aiBadge{}                                     default level
+%%
+%% Placement and size options:
+%%   title          right-aligned, height = one line of the current font
+%%                  (\baselineskip), width = 0.35\linewidth
+%%   align=right    push the badge to the right end of the line (\hfill)
+%%   maxheight=...  maximal height (aspect ratio kept)
+%%   maxwidth=...   maximal width  (aspect ratio kept)
+%%   link=false     do not link to the UQAC page (default: linked if hyperref)
+%%
+%% In headings use   \section{Title\aiBadge[title]{high-ai}}
+%% The badge is not printed in the TOC, the PDF bookmarks or other
+%% "string" contexts (\addcontentsline, \pdfstringdef, ...).
+%% ============================================================================
+
+\newcommand{\iagbadgesdir}{imgs/badges-iag/}% folder holding the downloaded PNG files
+\newcommand{\iagbadgeurl}{https://www.uqac.ca/ressourcespedago/iag}
+\newlength{\iagbadgeheight}
+\setlength{\iagbadgeheight}{1.2cm}
+\newlength{\iag@mh}
+\newlength{\iag@mw}
+
+%% Class defaults
+\def\iag@defres{hq}
+\def\iag@defstyle{extended}
+\def\iag@deflevel{low-ai}
+
+\define@key{IAGdefaults}{resolution}{\def\iag@defres{#1}}
+\define@key{IAGdefaults}{style}{\def\iag@defstyle{#1}}
+\define@key{IAGdefaults}{level}{\def\iag@deflevel{#1}}
+%% Calling \IAGsetup turns on the mention on the beamer title slide;
+%% \IAGsetup{mention=false} turns it off again.
+\def\iag@mention{false}
+\define@key{IAGdefaults}{mention}[true]{\def\iag@mention{#1}}
+%% mentionstyle=full: full badge; mentionstyle=compact: compact badge + label
+\def\iag@mentionstyle{full}
+\define@key{IAGdefaults}{mentionstyle}{\def\iag@mentionstyle{#1}}
+\newcommand{\IAGsetup}[1]{\def\iag@mention{true}\setkeys{IAGdefaults}{#1}}
+
+%% Per-badge options
+\define@key{IAGbadge}{resolution}{\def\iag@res{#1}}
+\define@key{IAGbadge}{style}{\def\iag@style{#1}}
+\define@key{IAGbadge}{maxheight}{\def\iag@maxhs{#1}}
+\define@key{IAGbadge}{maxwidth}{\def\iag@maxws{#1}}
+\define@key{IAGbadge}{align}{\def\iag@align{#1}}
+\define@key{IAGbadge}{title}[true]{\def\iag@title{#1}}
+\define@key{IAGbadge}{link}[true]{\def\iag@link{#1}}
+
+%% Accepted values
+\def\iag@dflt{default}
+\def\iag@compact{compact}
+\def\iag@lq{lq}
+\def\iag@true{true}
+\def\iag@right{right}
+\def\iag@lvlno{no-ai}
+\def\iag@lvllow{low-ai}
+\def\iag@lvlhigh{high-ai}
+\def\iag@lvlcollab{collab-ai}
+
+%% \iag@resolve{requested}{default}: sets \iag@val to the requested value,
+%% or to the default when the request is empty or "default"
+\newcommand{\iag@resolve}[2]{%
+  \edef\iag@tmp{#1}%
+  \ifx\iag@tmp\iag@dflt \edef\iag@val{#2}\else \edef\iag@val{\iag@tmp}\fi%
+}
+
+%% \iag@filename{level}: sets \iag@name to the file stem of the level
+\newcommand{\iag@filename}[1]{%
+  \edef\iag@tmp{#1}%
+  \ifx\iag@tmp\iag@lvlno \def\iag@name{aucune}\else
+  \ifx\iag@tmp\iag@lvllow \def\iag@name{limitee}\else
+  \ifx\iag@tmp\iag@lvlhigh \def\iag@name{majeure}\else
+  \ifx\iag@tmp\iag@lvlcollab \def\iag@name{partagee}\else
+  \PackageError{mqr-unicaen-badges}{Unknown AI use level `\iag@tmp'}%
+    {Use no-ai, low-ai, high-ai or collab-ai.}%
+  \def\iag@name{aucune}%
+  \fi\fi\fi\fi%
+}
+
+%% The image itself (sizes and file already set)
+\newcommand{\iag@img}{%
+  \includegraphics[width=\iag@mw,height=\iag@mh,keepaspectratio]%
+    {\iagbadgesdir IAg_\iag@name\iag@sfx\iag@lsfx}%
+}
+
+%% Typesetting of the badge (only called in typeset context)
+\newcommand{\iag@typeset}[2]{%
+  \def\iag@res{default}\def\iag@style{default}%
+  \def\iag@maxhs{}\def\iag@maxws{}%
+  \def\iag@title{false}\def\iag@link{true}\def\iag@align{none}%
+  \setkeys{IAGbadge}{#1}%
+  \ifx\iag@title\iag@true \def\iag@align{right}\fi%
+  \iag@resolve{\iag@res}{\iag@defres}\edef\iag@R{\iag@val}%
+  \iag@resolve{\iag@style}{\iag@defstyle}\edef\iag@S{\iag@val}%
+  \edef\iag@tmp{#2}%
+  \ifx\iag@tmp\@empty \edef\iag@L{\iag@deflevel}\else \edef\iag@L{\iag@tmp}\fi%
+  \iag@filename{\iag@L}%
+  \def\iag@sfx{}\def\iag@lsfx{}%
+  \ifx\iag@S\iag@compact \def\iag@sfx{_compact}\fi%
+  \ifx\iag@R\iag@lq \def\iag@lsfx{_low}\fi%
+  %% Sizes: explicit values win, then the title preset, then the class height
+  \ifx\iag@maxhs\@empty
+    \ifx\iag@title\iag@true \setlength{\iag@mh}{\baselineskip}%
+    \else \setlength{\iag@mh}{\iagbadgeheight}\fi%
+  \else
+    \setlength{\iag@mh}{\iag@maxhs}%
+  \fi%
+  \ifx\iag@maxws\@empty
+    \ifx\iag@title\iag@true \setlength{\iag@mw}{0.35\linewidth}%
+    \else \setlength{\iag@mw}{\linewidth}\fi%
+  \else
+    \setlength{\iag@mw}{\iag@maxws}%
+  \fi%
+  %% Output
+  \ifx\iag@align\iag@right\hfill\fi%
+  \ifx\iag@link\iag@true
+    \@ifpackageloaded{hyperref}{\href{\iagbadgeurl}{\iag@img}}{\iag@img}%
+  \else
+    \iag@img%
+  \fi%
+}
+
+%% The badge is only printed in typeset context. In "string" contexts
+%% (table of contents, PDF bookmarks, \protected@write, \pdfstringdef, ...)
+%% \protect is not \@typeset@protect and the command expands to nothing.
+\newcommand{\aiBadge}[2][]{%
+  \ifx\protect\@typeset@protect
+    \iag@typeset{#1}{#2}%
+  \fi%
+}
+
+%% Label of the default level, used by the compact mention
+\newcommand{\iag@levellabel}{%
+  \edef\iag@tmp{\iag@deflevel}%
+  \ifx\iag@tmp\iag@lvlno Aucune utilisation d'IAG\else
+  \ifx\iag@tmp\iag@lvllow Assistance IAG limit\'ee\else
+  \ifx\iag@tmp\iag@lvlhigh Assistance IAG majeure\else
+  \ifx\iag@tmp\iag@lvlcollab Assistance IAG partag\'ee\fi\fi\fi\fi%
+}
+
+%% Beamer title slide: mention of the default level, if enabled.
+%% Logo on the left, two lines of text on the right, the text block
+%% centred vertically on the logo.
+%%   mentionstyle=full     logo | "sauf" / "mention contraire"
+%%   mentionstyle=compact  compact logo | level label / "sauf mention contraire"
+%% The logo box is \iag@H high with no depth. The text box is measured, then
+%% raised so that its middle is at \iag@H/2 above the baseline.
+\newsavebox{\iag@textbox}
+\newlength{\iag@H}
+\newlength{\iag@lift}
+\newcommand{\iag@titlemention}{%
+  \ifx\iag@mention\iag@true
+    \ifx\iag@mentionstyle\iag@compact
+      \setlength{\iag@H}{6em}%
+      \sbox{\iag@textbox}{\small\begin{tabular}[b]{@{}l@{}}%
+        \iag@levellabel\\ sauf mention contraire\\[-0em]%
+      \end{tabular}}%
+      \setlength{\iag@lift}{\dimexpr 0.5\iag@H-0.5\ht\iag@textbox-0.5\dp\iag@textbox\relax}%
+      \raisebox{0pt}[\iag@H][0pt]{\aiBadge[style=compact,maxheight=\iag@H,resolution=hq]{}}%
+      ~\raisebox{\iag@lift}{\hspace*{1em}\usebox{\iag@textbox}}%
+    \else
+      \raisebox{0pt}[6em][0pt]{\aiBadge[maxheight=6em,resolution=hq]{}}%
+      ~\hspace*{-13em}\raisebox{0.25em}{\small sauf mention contraire}%
+    \fi%
+  \fi%
+}
+
+%% PDF bookmarks: \texorpdfstring gives hyperref a plain-text version of a
+%% heading. Without hyperref it simply keeps the first argument.
+\providecommand{\texorpdfstring}[2]{#1}
+
+%% Heading helper: \section{\iagtitle{Introduction}{high-ai}}
+%% \iagtitle[opts]{Title}{level}: opts are passed to \aiBadge after "title"
+%%   \section{\iagtitle[link=false]{Introduction}{high-ai}}
+%% The title is set with a right-aligned badge; bookmarks get the plain title.
+\newcommand{\iagtitle}[3][link=true]{%
+  \texorpdfstring{#2\aiBadge[title,#1]{#3}}{#2}%
+}
+
+\endinput

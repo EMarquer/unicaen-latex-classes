@@ -2,7 +2,7 @@
 mkdir -p ~/texmf/tex/latex
 
 # Create a symlink to your package folder
-ln -s $(realpath .) ~/texmf/tex/latex/mqr-unicaen
+ln -Ts $(realpath .) ~/texmf/tex/latex/mqr-unicaen
 
 # Update the TeX database
 texhash ~/texmf

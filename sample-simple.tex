@@ -28,6 +28,12 @@
   %\inspAuthor{Dr. Claire Dubois}{2018-2019}
 }
 
+\IAGsetup{
+  resolution=hq,          % hq | lq (lq uses the *_low.png files)
+  style=extended,         % extended | compact
+  level=no-ai            % no-ai | low-ai | high-ai | collab-ai
+}
+
 \begin{document}
 
 %\maketitle
@@ -47,7 +53,8 @@ Even more content...
 
 \newpage
 
-\section{Section 4}
+\section{\iagtitle{Section 4}{high-ai}}
+\section{\iagtitle{Section 5 with a super long multi-line section title and AI use badge}{high-ai}}
 Final content...
-
+\aiBadge[maxheight=1em]{high-ai}
 \end{document}

@@ -6,6 +6,7 @@ Custom LaTeX package and document class for Université de Caen Normandie docume
 
 - `mqr-unicaen.sty` - Style package with all custom commands and header logic
 - `mqr-unicaen.cls` - Document class for articles/exams/exercises (based on article class)
+- `mqr-unicaen-badges.sty` - IAG AI-use badges (`\aiBadge`, `\IAGsetup`), loaded by `mqr-unicaen.sty`
 - `sample-simple.tex` - Example document showing usage
 
 ## Features
@@ -177,6 +178,48 @@ Dates are automatically converted to French school year format:
 - Dates in September or later: year stays same (2024-09-01 → 2024--2025)
 - Dates before September: previous year used (2024-08-31 → 2023--2024)
 - Year only: treated as September of that year (2024 → 2024--2025)
+
+## AI-Use Badges (IAG)
+
+Badges from https://www.uqac.ca/ressourcespedago/iag are read from `imgs/badges-iag/`
+(relative to the document; change with `\renewcommand{\iagbadgesdir}{...}`).
+
+Class defaults (can be changed in any `.tex` file):
+
+```latex
+\IAGsetup{
+  resolution=hq,          % hq | lq (lq uses the *_low.png files)
+  style=extended,         % extended | compact
+  level=low-ai            % no-ai | low-ai | high-ai | collab-ai
+}
+```
+
+Showing a badge:
+
+```latex
+\aiBadge{high-ai}                                  % default resolution and style
+\aiBadge[style=compact,resolution=lq]{low-ai}      % forced options
+\aiBadge{}                                         % default level
+```
+
+The badge height is set by `\iagbadgeheight` (default `1.2cm`).
+
+Options for placement and size:
+
+- `title` - right-aligned at the end of the line, height of one line of the current font (`\baselineskip`), width at most 0.35 `\linewidth`
+- `align=right` - push the badge to the right end of the line
+- `maxheight=...`, `maxwidth=...` - maximal size, aspect ratio kept
+- `link=false` - no link to the UQAC page (links are only added if `hyperref` is loaded)
+
+In a heading:
+
+```latex
+\section{Introduction\aiBadge[title]{high-ai}}
+\subsection{Détails\aiBadge[title,link=false]{low-ai}}
+```
+
+The badge is not printed in the table of contents or in the PDF bookmarks.
+Prefer `align`/`title` over a bare `\hfill`: a bare `\hfill` would also end up in those strings and cause errors.
 
 ## Header Behavior
 

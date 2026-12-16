@@ -200,6 +200,9 @@
     % \hspace{0.3cm}%
     % Replace with your logo command, e.g., 
     \raisebox{.2cm}[0pt][0pt]{\hspace{.2cm}\includegraphics[width=2cm]{2020_UNICAEN_LOGO_isotype-signature_horizontal_noir.pdf}}
+  \else
+    % First slide: AI-use mention pinned to the bottom left of the slide
+    \leavevmode\hbox to \paperwidth{\raisebox{.5cm}[0pt][0pt]{\hspace*{.5cm}\iag@titlemention\hss}}%
   \fi
 }
 
